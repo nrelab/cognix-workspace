@@ -75,9 +75,11 @@ function ArtifactSection({ type, artifacts }: { type: ArtifactType; artifacts: A
   )
 }
 
+const EMPTY_ARTIFACTS: Artifact[] = []
+
 export function ArtifactsPanel({ roomId }: { roomId: string }) {
   const { artifactsByRoom, fetchArtifacts } = useArtifactStore()
-  const artifacts = artifactsByRoom[roomId] || []
+  const artifacts = artifactsByRoom[roomId] ?? EMPTY_ARTIFACTS
 
   React.useEffect(() => {
     fetchArtifacts(roomId)

@@ -34,11 +34,9 @@ const priorityConfig: Record<TaskPriority, { label: string; icon: PhosphorIcon; 
 
 function TaskCard({
   task,
-  onUpdate,
   onDelete,
 }: {
   task: Task
-  onUpdate: (id: string, data: Partial<Task>) => void
   onDelete: (id: string) => void
 }) {
   const prio = priorityConfig[task.priority] ?? priorityConfig.medium
@@ -207,7 +205,7 @@ function KanbanColumn({
       <ScrollArea className="flex-1 overflow-hidden px-1.5">
         <div className="space-y-1.5 pb-1.5">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} onUpdate={onUpdate} onDelete={onDelete} />
+            <TaskCard key={task.id} task={task} onDelete={onDelete} />
           ))}
           <InlineCreateTask roomId={roomId} status={status} onCreated={onRefresh} />
         </div>
@@ -216,9 +214,11 @@ function KanbanColumn({
   )
 }
 
+const EMPTY_TASKS: Task[] = []
+
 export function KanbanBoard({ roomId }: { roomId: string }) {
   const { tasksByRoom, fetchTasks, updateTask, deleteTask } = useTaskStore()
-  const tasks = tasksByRoom[roomId] || []
+  const tasks = tasksByRoom[roomId] ?? EMPTY_TASKS
 
   React.useEffect(() => {
     fetchTasks(roomId)

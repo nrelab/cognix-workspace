@@ -173,21 +173,6 @@ export function AgentNetworkViz({ className }: { className?: string }) {
       }))
     }
 
-    function spawnParticle(nodes: AgentNode[]) {
-      const edgeIndex = Math.floor(Math.random() * EDGES.length)
-      const edge = EDGES[edgeIndex]
-      const forward = Math.random() > 0.5
-      const fromNode = nodes[forward ? edge.from : edge.to]
-      particles.push({
-        edgeIndex,
-        t: 0,
-        speed: 0.003 + Math.random() * 0.006,
-        forward,
-        color: fromNode.color,
-        size: 2 + Math.random() * 2,
-      })
-    }
-
     function draw(timestamp: number) {
       const w = canvas!.width / dpr
       const h = canvas!.height / dpr

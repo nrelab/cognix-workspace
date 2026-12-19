@@ -209,7 +209,7 @@ function TypingIndicator({ agents, roomId }: { agents: AgentSummary[]; roomId: s
   )
 }
 
-const EMPTY_AGENTS: AgentSummary[] = []
+const EMPTY_MESSAGES: Message[] = []
 
 export function ChatStream({ roomId }: { roomId: string }) {
   const { messagesByRoom, sendMessage, fetchMessages, fetchOlderMessages, hasMoreByRoom } = useMessageStore()
@@ -218,8 +218,11 @@ export function ChatStream({ roomId }: { roomId: string }) {
   const rawAgents = room?.agents
   // Memoize agents by serialized value so the reference is stable across room refreshes (#7)
   const agentsKey = React.useMemo(() => JSON.stringify(rawAgents ?? []), [rawAgents])
-  const agents: AgentSummary[] = React.useMemo(() => rawAgents ?? EMPTY_AGENTS, [agentsKey])
-  const messages = messagesByRoom[roomId] || []
+  const agents = React.useMemo<AgentSummary[]>(
+    () => JSON.parse(agentsKey) as AgentSummary[],
+    [agentsKey]
+  )
+  const messages = messagesByRoom[roomId] ?? EMPTY_MESSAGES
   const hasMore = hasMoreByRoom[roomId] ?? false
   const [input, setInput] = React.useState("")
   const [sending, setSending] = React.useState(false)
@@ -231,6 +234,7 @@ export function ChatStream({ roomId }: { roomId: string }) {
   const loadingOlderRef = React.useRef(false)
 
   // Virtualizer for the message list
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Virtual's API can't be memoized by React Compiler
   const virtualizer = useVirtualizer({
     count: messages.length,
     getScrollElement: () => scrollRef.current,
