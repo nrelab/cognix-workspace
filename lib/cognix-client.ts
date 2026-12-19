@@ -1,5 +1,6 @@
 import CognixAPI from "cognix-agent-sdk"
 import type { ArtifactItem, RunItem } from "cognix-agent-sdk/resources/agent/runs"
+import type { AgentConfigSnapshot } from "cognix-agent-sdk/resources/agent/agent"
 import { prisma } from "@/lib/prisma"
 import { cognixRateLimiter } from "@/lib/rate-limiter"
 
@@ -100,7 +101,7 @@ export async function runAgent(options: RunAgentOptions): Promise<string> {
 
   const client = getCognixClient(apiKey)
 
-  const config: CognixAPI.AmbientAgentConfig = {}
+  const config: AgentConfigSnapshot = {}
   if (options.environmentId) config.environment_id = options.environmentId
 
   console.log("[cognix-client] Request:", { prompt: options.prompt?.substring(0, 100) + "...", config })

@@ -17,6 +17,8 @@ function getArtifactTitle(a: ArtifactItem) {
       return a.data.title ?? a.artifact_type
     case "PULL_REQUEST":
       return a.data.branch ?? a.artifact_type
+    default:
+      return a.artifact_type
   }
 }
 

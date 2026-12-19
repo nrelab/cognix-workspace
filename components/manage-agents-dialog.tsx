@@ -28,12 +28,15 @@ export function ManageAgentsDialog({
   const [selectedAgentIds, setSelectedAgentIds] = React.useState<string[]>([])
   const [loading, setLoading] = React.useState(false)
 
-  // Sync selected agents when dialog opens or room changes
-  React.useEffect(() => {
-    if (open && room?.agents) {
+  // Sync selected agents when the dialog opens or the room's agents change
+  const roomAgentIds = open && room?.agents ? room.agents.map((a) => a.id).join(",") : null
+  const [syncedAgentIds, setSyncedAgentIds] = React.useState<string | null>(null)
+  if (roomAgentIds !== syncedAgentIds) {
+    setSyncedAgentIds(roomAgentIds)
+    if (roomAgentIds !== null && room?.agents) {
       setSelectedAgentIds(room.agents.map((a) => a.id))
     }
-  }, [open, room?.agents])
+  }
 
   const toggleAgent = (id: string) => {
     setSelectedAgentIds((prev) =>

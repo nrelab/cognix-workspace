@@ -32,10 +32,12 @@ export function MentionTextarea({
     return agents.filter((a) => a.name.toLowerCase().includes(query))
   }, [agents, mentionQuery])
 
-  // Reset selection when filtered list changes
-  React.useEffect(() => {
+  // Reset selection when the filtered list changes
+  const [prevFilteredLength, setPrevFilteredLength] = React.useState(filteredAgents.length)
+  if (filteredAgents.length !== prevFilteredLength) {
+    setPrevFilteredLength(filteredAgents.length)
     setSelectedIndex(0)
-  }, [filteredAgents.length])
+  }
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newValue = e.target.value

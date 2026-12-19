@@ -28,10 +28,15 @@ export default function SettingsPage() {
   const [teamError, setTeamError] = React.useState<string | null>(null)
   const [inviteBusy, setInviteBusy] = React.useState(false)
   const [generatedInviteUrl, setGeneratedInviteUrl] = React.useState("")
-  const [copiedLatestInvite, setCopiedLatestInvite] = React.useState(false)
+  const [copiedInviteUrl, setCopiedInviteUrl] = React.useState<string | null>(null)
   const [removingUserId, setRemovingUserId] = React.useState<string | null>(null)
   const [revokingInviteId, setRevokingInviteId] = React.useState<string | null>(null)
-  const [origin, setOrigin] = React.useState("")
+  const origin = React.useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => "",
+  )
+  const copiedLatestInvite = copiedInviteUrl !== null && copiedInviteUrl === generatedInviteUrl
 
   React.useEffect(() => {
     fetchSettings()
@@ -40,25 +45,17 @@ export default function SettingsPage() {
     fetchInvites()
   }, [fetchSettings, fetchWorkspace, fetchMembers, fetchInvites])
 
-  React.useEffect(() => {
-    if (settings.cognix_api_key !== undefined) {
-      setApiKey(settings.cognix_api_key)
-    }
-  }, [settings.cognix_api_key])
+  const [syncedApiKey, setSyncedApiKey] = React.useState<string | undefined>(undefined)
+  if (settings.cognix_api_key !== undefined && settings.cognix_api_key !== syncedApiKey) {
+    setSyncedApiKey(settings.cognix_api_key)
+    setApiKey(settings.cognix_api_key)
+  }
 
   React.useEffect(() => {
-    setOrigin(window.location.origin)
-  }, [])
-
-  React.useEffect(() => {
-    if (!copiedLatestInvite) return
-    const timeout = setTimeout(() => setCopiedLatestInvite(false), 1500)
+    if (!copiedInviteUrl) return
+    const timeout = setTimeout(() => setCopiedInviteUrl(null), 1500)
     return () => clearTimeout(timeout)
-  }, [copiedLatestInvite])
-
-  React.useEffect(() => {
-    setCopiedLatestInvite(false)
-  }, [generatedInviteUrl])
+  }, [copiedInviteUrl])
 
   const handleSave = async () => {
     setSaving(true)
@@ -84,7 +81,7 @@ export default function SettingsPage() {
 
   const handleCopyLatestInvite = async () => {
     const copied = await copyText(generatedInviteUrl)
-    if (copied) setCopiedLatestInvite(true)
+    if (copied) setCopiedInviteUrl(generatedInviteUrl)
   }
 
   const handleRevokeInvite = async (inviteId: string) => {

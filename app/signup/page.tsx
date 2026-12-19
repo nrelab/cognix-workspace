@@ -9,17 +9,16 @@ import { Button } from "@/components/ui/button"
 
 export default function SignupPage() {
   const router = useRouter()
-  const [inviteToken, setInviteToken] = React.useState<string | null>(null)
+  const inviteToken = React.useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("invite"),
+    () => null,
+  )
   const [name, setName] = React.useState("")
   const [email, setEmail] = React.useState("")
   const [password, setPassword] = React.useState("")
   const [error, setError] = React.useState("")
   const [loading, setLoading] = React.useState(false)
-
-  React.useEffect(() => {
-    const token = new URLSearchParams(window.location.search).get("invite")
-    setInviteToken(token)
-  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

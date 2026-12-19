@@ -57,11 +57,11 @@ export default function RoomPage({ params }: { params: Promise<{ roomId: string 
   const [shareBusy, setShareBusy] = React.useState(false)
   const [shareError, setShareError] = React.useState<string | null>(null)
   const [copied, setCopied] = React.useState(false)
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
 
   const handleDelete = async () => {
     await deleteRoom(roomId)
