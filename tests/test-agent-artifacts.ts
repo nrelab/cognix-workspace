@@ -10,7 +10,7 @@
  *
  * Env vars (reads from .env.local automatically via dotenv):
  *   COGNIX_API_KEY  – Cognix API key or access token
- *   COGNIX_API_URL  – API base URL (defaults to https://app.cognix.khulnasoft.com)
+ *   COGNIX_API_URL  – API base URL (defaults to https://app.khulnasoft.com)
  */
 
 import dotenv from "dotenv"
@@ -24,7 +24,7 @@ dotenv.config({ path: path.resolve(__dirname, "../.env") })
 dotenv.config({ path: path.resolve(__dirname, "../.env.local"), override: true })
 
 // ── Config ──────────────────────────────────────────────────
-const API_BASE = process.env.COGNIX_API_URL || "https://app.cognix.khulnasoft.com"
+const API_BASE = process.env.COGNIX_API_URL || "https://app.khulnasoft.com"
 const API_KEY = process.env.COGNIX_API_KEY
 const ENVIRONMENT_ID = process.env.COGNIX_ENVIRONMENT_ID
 
