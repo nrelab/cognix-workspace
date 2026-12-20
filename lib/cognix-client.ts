@@ -35,8 +35,8 @@ async function getApiKey(options: { userId?: string | null; workspaceId?: string
 }
 
 function getCognixClient(apiKey: string): CognixAPI {
-  // The SDK default base URL is https://app.cognix.khulnasoft.com/api/v1.
-  // COGNIX_API_URL is the root (e.g. https://app.cognix.khulnasoft.com), so append /api/v1.
+  // The SDK default base URL is https://app.khulnasoft.com/api/v1.
+  // COGNIX_API_URL is the root (e.g. https://app.khulnasoft.com), so append /api/v1.
   const baseURL = process.env.COGNIX_API_URL
     ? `${process.env.COGNIX_API_URL.replace(/\/+$/, "")}/api/v1`
     : undefined

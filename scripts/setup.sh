@@ -69,7 +69,7 @@ if [ ! -f .env.local ]; then
         echo "  Skipped — set COGNIX_ENVIRONMENT_ID in .env.local later."
       fi
     else
-      echo "  No environments found. Create one at https://app.cognix.khulnasoft.com or via cognix-dev."
+      echo "  No environments found. Create one at https://app.khulnasoft.com or via cognix-dev."
       read -rp "Enter an environment ID manually (or press Enter to skip): " ENV_ID_INPUT
       if [ -n "$ENV_ID_INPUT" ]; then
         set_env_var "COGNIX_ENVIRONMENT_ID" "$ENV_ID_INPUT"
